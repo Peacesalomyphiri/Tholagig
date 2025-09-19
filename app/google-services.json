@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "609675314759",
+    "project_id": "tholagig",
+    "storage_bucket": "tholagig.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609675314759:android:35ac6b4b406c0f9a395362",
+        "android_client_info": {
+          "package_name": "vcmsa.projects.tholagig"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnpop3N7xIl8TP_jRCU8ePU2DMG0MtCls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
