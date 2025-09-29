@@ -1,48 +1,65 @@
 package vcmsa.projects.tholagig
 
 import android.os.Bundle
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import vcmsa.projects.tholagig.databinding.ActivityHomeBinding
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import vcmsa.projects.tholagig.R
 
 class HomeActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityHomeBinding
+    private lateinit var tvWelcome: TextView
+    private lateinit var rvCategories: RecyclerView
+    private lateinit var rvPopular: RecyclerView
+    private lateinit var rvApplications: RecyclerView
+    private lateinit var bottomNav: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityHomeBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_home)
 
-        // Set welcome text (can dynamically use Firebase user)
-        binding.welcomeText.text = "Welcome, User!"
+        tvWelcome = findViewById(R.id.tvWelcome)
+        rvCategories = findViewById(R.id.rvCategories)
+        rvPopular = findViewById(R.id.rvPopularServices)
+        rvApplications = findViewById(R.id.rvApplications)
+        bottomNav = findViewById(R.id.bottomNav)
 
-        // Setup RecyclerView
-        binding.recentRecycler.layoutManager = LinearLayoutManager(this)
-        binding.recentRecycler.adapter = RecentAdapter(getSampleUpdates())
+        // Get username from shared prefs or login
+        val username = intent.getStringExtra("USERNAME") ?: "New User"
+        tvWelcome.text = "Welcome back, $username!"
 
-        // Bottom navigation setup
-        binding.bottomNavigationView.setOnItemSelectedListener { item ->
-            when (item.itemId) {
+        // TODO: Setup Adapters for RecyclerViews (categories, services, applications)
+
+        bottomNav.setOnItemSelectedListener {
+            when (it.itemId) {
                 R.id.nav_home -> true
-                R.id.nav_jobs -> {
-                    // Navigate to jobs screen
+                R.id.nav_search -> {
+                    // open search activity
+                    true
+                }
+                R.id.nav_messages -> {
+                    // open messages
+                    true
+                }
+                R.id.nav_applications -> {
+                    // open applications/orders
+                    true
+                }
+                R.id.nav_new_jobs -> {
+                    // open new jobs
                     true
                 }
                 R.id.nav_profile -> {
-                    // Navigate to profile screen
+                    // open profile
+                    true
+                }
+                R.id.nav_settings -> {
+                    // open settings
                     true
                 }
                 else -> false
             }
         }
-    }
-
-    private fun getSampleUpdates(): List<String> {
-        return listOf(
-            "Job posted: Android Developer",
-            "Application status updated",
-            "New message from employer"
-        )
     }
 }

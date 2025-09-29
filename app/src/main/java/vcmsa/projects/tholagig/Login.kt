@@ -41,7 +41,7 @@ class LoginActivity : AppCompatActivity() {
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
                     Snackbar.make(binding.root, "Login Successful!", Snackbar.LENGTH_LONG).show()
-                    startActivity(Intent(this, HomeActivity::class.java))
+                    startActivity(Intent(this,  HomeActivity::class.java))
                     finish()
                 } else {
                     Snackbar.make(binding.root, "Error: ${task.exception?.message}", Snackbar.LENGTH_LONG).show()
